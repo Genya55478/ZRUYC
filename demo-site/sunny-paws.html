@@ -53,6 +53,26 @@
         margin: 0;
         font-size: 18px;
       }
+      .try {
+        max-width: 600px;
+        margin: 0 40px 88px;
+        padding: 20px 24px;
+        border: 1px dashed #b6d9d3;
+        border-radius: 12px;
+        background: #f3faf8;
+      }
+      .try h2 {
+        margin: 0 0 8px;
+        color: #4b7f78;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .try ul {
+        margin: 0;
+        padding-left: 20px;
+      }
     </style>
   </head>
   <body>
@@ -70,6 +90,19 @@
       <p>This page belongs to the clinic. Your one script line adds the chat button in the corner, in the clinic's own color.</p>
     </main>
 
-    <script src="http://localhost:5173/widget.js" data-bot="sunny-paws-pet-clinic"></script>
+    <section class="try">
+      <h2>For testing: try asking the chat</h2>
+      <ul>
+        <li>Are you open on Sunday?</li>
+        <li>My dog ate chocolate, what should I do?</li>
+        <li>How much is a dental cleaning?</li>
+        <li>Do you treat rabbits?</li>
+        <li>What happens if I cancel my appointment late?</li>
+        <li>Do you offer puppy training classes? <em>(not in the documents)</em></li>
+      </ul>
+    </section>
+
+    <!-- The one line a customer pastes into their website. Port 8000 = ZRUYC running in Docker. -->
+    <script src="http://localhost:8000/widget.js" data-bot="sunny-paws-pet-clinic"></script>
   </body>
 </html>

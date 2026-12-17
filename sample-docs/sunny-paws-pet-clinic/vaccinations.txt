@@ -1,0 +1,16 @@
+Vaccinations
+
+Puppies and kittens
+The first vaccination is at 8 weeks old, then boosters at 12 weeks and 16 weeks.
+Puppies should not walk in public places or meet unknown dogs until one week after the 16-week vaccination.
+
+Adult dogs and cats
+Most vaccines need a yearly booster. The rabies vaccine is given every 1 to 3 years, depending on the vaccine used.
+
+Rabbits
+Rabbits need a yearly vaccination against RHDV and myxomatosis, starting at 5 weeks old.
+
+Reminders
+We send you a text message 2 weeks before your pet's next vaccination is due.
+
+Prices for each vaccination are in services_and_prices.txt.
