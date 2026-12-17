@@ -1,0 +1,18 @@
+
+# Python
+.venv/
+__pycache__/
+
+# Private local data: user accounts, uploaded docs, indexes
+app.db
+app.sqbpro
+workspaces/
+
+# Rebuilt from package.json / npm run build
+node_modules/
+frontend/dist/
+
+# Personal editor and OS files
+.idea/
+.claude/
+.DS_Store
