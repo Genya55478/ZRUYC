@@ -1,6 +1,6 @@
 from typing import Literal
 from fastapi import FastAPI, HTTPException, UploadFile, Response, Cookie
-from fastapi.responses import PlainTextResponse
+from fastapi.responses import PlainTextResponse, FileResponse
 from pydantic import BaseModel, Field
 from build_index import build_index, load_index
 from generate import answer
@@ -10,6 +10,7 @@ from workspace import AlreadyHasBot, find_bot_for_account, list_files, delete_fi
 from auth import create_account, EmailTaken, BadLogin, login, account_for_token, logout
 from conversations import (start_conversation, add_message, conversation_bot, list_conversations, get_messages,
 unanswered_questions, bot_stats, save_feedback, list_feedback)
+from db import init_db
 
 
 
@@ -19,6 +20,7 @@ ALLOWED_TYPES = {".txt"}
 
 
 app = FastAPI()
+init_db()
 
 class UploadResponse(BaseModel):
     saved:list[str]
@@ -361,3 +363,19 @@ def give_feedback(bot_id: str, message_id: int, req: FeedbackRequest) -> None:
 def get_feedback(bot_id: str, session: str | None = Cookie(default=None)) -> list[FeedbackItem]:
     require_owner(bot_id, session)
     return list_feedback(bot_id)
+
+
+# ---- The built React pages (frontend/dist), served by FastAPI itself ----
+# Keep this at the END of the file: FastAPI tries routes in order,
+# so every /api route above gets its chance first.
+DIST = Path("frontend/dist").resolve()
+
+if DIST.exists():
+    @app.get("/{path:path}", include_in_schema=False)  # hidden from /docs
+    def frontend(path: str) -> FileResponse:
+        if path.startswith("api/"):
+            raise HTTPException(status_code=404, detail="Not Found")
+        file = (DIST / path).resolve()
+        if file.is_file() and file.is_relative_to(DIST):
+            return FileResponse(file)     # widget.js, assets/..., favicon.svg
+        return FileResponse(DIST / "index.html")  # every page: /, /login, /chat/<bot>

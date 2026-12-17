@@ -1,0 +1,21 @@
+# Rebuilt inside the image (Linux versions, not the Mac ones)
+.venv/
+**/node_modules/
+frontend/dist/
+**/__pycache__/
+
+# Private data: must never end up inside an image
+app.db
+app.sqbpro
+workspaces/
+data/
+
+# Not needed to run the app
+.git/
+.idea/
+.claude/
+**/.DS_Store
+designs/
+demo-site/
+sample-docs/
+e2e_test.py

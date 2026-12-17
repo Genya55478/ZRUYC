@@ -3,11 +3,11 @@ import shutil
 import sqlite3
 from pathlib import Path
 import re
-from db import connect
+from db import connect, DATA_DIR
 
 
 
-WORKSPACES = Path("workspaces")
+WORKSPACES = DATA_DIR / "workspaces"
 
 def bot_dir(bot_id):
     return WORKSPACES / bot_id

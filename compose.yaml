@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # where the ollama library finds Ollama: on the computer running Docker
+      OLLAMA_HOST: http://host.docker.internal:11434
+    extra_hosts:
+      # Mac/Windows have this name built in; this adds it on Linux
+      - "host.docker.internal:host-gateway"
+    volumes:
+      # accounts, bots and uploads live in ./data on your computer
+      - ./data:/data

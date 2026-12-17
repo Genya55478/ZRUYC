@@ -1,7 +1,9 @@
+import os
 import sqlite3
 from pathlib import Path
 
-DB_PATH = Path("app.db")
+DATA_DIR = Path(os.environ.get("DATA_DIR", "."))
+DB_PATH = DATA_DIR / "app.db"
 
 
 def connect():
@@ -74,6 +76,7 @@ created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 """
 
 def init_db():
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
     conn = connect()
     conn.executescript(SCHEMA)
     conn.close()
